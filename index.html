@@ -1,0 +1,440 @@
+<title>TrueSMP Staff Application</title>
+<style>
+  :root {
+    --bg: #100e1a;
+    --bg-alt: #17142a;
+    --card: #1c1830;
+    --border: rgba(242,84,244,0.18);
+    --text: #eeeaf6;
+    --text-dim: #a79fc0;
+    --accent-a: #F254F4;
+    --accent-b: #54AAB6;
+    --danger: #ff6b81;
+    --radius: 14px;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f5fb;
+    --bg-alt: #ffffff;
+    --card: #ffffff;
+    --border: rgba(150, 60, 150, 0.18);
+    --text: #241f36;
+    --text-dim: #675e82;
+    --accent-a: #b52fc0;
+    --accent-b: #1c7c88;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f7f5fb;
+      --bg-alt: #ffffff;
+      --card: #ffffff;
+      --border: rgba(150, 60, 150, 0.18);
+      --text: #241f36;
+      --text-dim: #675e82;
+      --accent-a: #b52fc0;
+      --accent-b: #1c7c88;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse 900px 500px at 50% -10%, rgba(242,84,244,0.10), transparent),
+                var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 56px 20px 80px;
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-align: center;
+    margin: 0 0 10px;
+  }
+
+  h1.wordmark {
+    text-align: center;
+    font-size: clamp(38px, 8vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-wrap: balance;
+  }
+
+  .tagline {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 15px;
+    margin: 0 0 40px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  }
+
+  .card h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 800;
+    color: var(--accent-a);
+    margin: 0 0 20px;
+  }
+
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .field .hint {
+    display: block;
+    font-size: 12.5px;
+    color: var(--text-dim);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    color: var(--text);
+    font-size: 14.5px;
+    font-family: inherit;
+    transition: border-color 0.15s ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-a);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 84px;
+  }
+
+  .row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .radio-pill {
+    position: relative;
+  }
+  .radio-pill input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .radio-pill span {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-alt);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+  .radio-pill input:checked + span {
+    color: #100e1a;
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+    border-color: transparent;
+  }
+
+  .checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  .checkbox-label input {
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-a);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .success {
+    text-align: center;
+    padding: 50px 20px;
+  }
+  .success .check {
+    font-size: 44px;
+    margin-bottom: 14px;
+  }
+  .success h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+    color: var(--text);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .success p {
+    color: var(--text-dim);
+    font-size: 14.5px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  button.primary {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    padding: 14px 30px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #100e1a;
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  button.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(242,84,244,0.3); }
+  button.primary:active { transform: translateY(0); }
+
+  .status {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--text-dim);
+    min-height: 20px;
+    margin-top: 12px;
+  }
+  .status.show { color: var(--accent-b); font-weight: 600; }
+
+  .required { color: var(--danger); }
+
+  .footnote {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12.5px;
+    margin-top: 30px;
+  }
+
+  @media (max-width: 480px) {
+    .row2 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Now Recruiting</p>
+  <h1 class="wordmark">TrueSMP</h1>
+  <p class="tagline">Staff Application &mdash; Helper / Moderator / Admin</p>
+
+  <form id="app-form">
+    <div class="card">
+      <h2>Basic Info</h2>
+      <div class="field">
+        <label for="ign">Minecraft IGN <span class="required">*</span></label>
+        <input type="text" id="ign" required>
+      </div>
+      <div class="field">
+        <label for="discord">Discord Username <span class="required">*</span></label>
+        <input type="text" id="discord" placeholder="e.g. username" required>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="age">Age <span class="required">*</span> <span class="hint">Must be 13 or older</span></label>
+          <input type="number" id="age" min="13" max="99" required>
+        </div>
+        <div class="field">
+          <label for="timezone">Timezone <span class="required">*</span></label>
+          <input type="text" id="timezone" placeholder="e.g. GMT+1" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="hours">Hours available per week <span class="required">*</span></label>
+        <input type="text" id="hours" placeholder="e.g. 15-20 hours" required>
+      </div>
+      <div class="field checkbox-field">
+        <label class="checkbox-label">
+          <input type="checkbox" id="age-confirm" required>
+          <span>I confirm that I am at least 13 years old. <span class="required">*</span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Position</h2>
+      <div class="field">
+        <label>Which rank are you applying for? <span class="required">*</span></label>
+        <div class="radio-group" id="position-group">
+          <label class="radio-pill"><input type="radio" name="position" value="Helper" required><span>Helper</span></label>
+          <label class="radio-pill"><input type="radio" name="position" value="Moderator"><span>Moderator</span></label>
+          <label class="radio-pill"><input type="radio" name="position" value="Admin"><span>Admin</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Experience</h2>
+      <div class="field">
+        <label for="experience">Have you been staff on other servers before? <span class="hint">Name the servers, your rank, and roughly how long you held it.</span></label>
+        <textarea id="experience"></textarea>
+      </div>
+      <div class="field">
+        <label for="why">Why do you want to join the TrueSMP staff team? <span class="required">*</span></label>
+        <textarea id="why" required></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Scenarios</h2>
+      <div class="field">
+        <label for="scenario1">A player is spamming or being toxic in chat. What do you do? <span class="required">*</span></label>
+        <textarea id="scenario1" required></textarea>
+      </div>
+      <div class="field">
+        <label for="scenario2">You suspect a player is cheating (e.g. killaura, X-ray). What steps do you take before punishing them? <span class="required">*</span></label>
+        <textarea id="scenario2" required></textarea>
+      </div>
+      <div class="field">
+        <label for="scenario3">Two players are arguing over a grief or claim dispute. How do you resolve it?  <span class="required">*</span></label>
+        <textarea id="scenario3" required></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Anything Else</h2>
+      <div class="field">
+        <label for="extra">Anything else you'd like us to know? <span class="hint">Optional</span></label>
+        <textarea id="extra"></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="primary" id="submit-btn">Submit Application</button>
+    </div>
+    <p class="status" id="status"></p>
+  </form>
+
+  <div class="success" id="success-view" style="display:none;">
+    <div class="check">&#9989;</div>
+    <h2>Application submitted!</h2>
+    <p>Our staff team has received your application and will review it soon. Keep an eye on your Discord DMs for a response.</p>
+  </div>
+
+  <p class="footnote" id="footnote">Your answers are sent straight to our staff team for review.</p>
+</div>
+
+<script>
+  const WEBHOOK_URL = 'https://discord.com/api/webhooks/1530083816692125788/XEQ_com97y9AUHcoUHQ4EWDfISopZ91xJBoJKsdGYwDm8S41ZpRDK4q-aET6GU0D6X0p';
+
+  const form = document.getElementById('app-form');
+  const status = document.getElementById('status');
+  const submitBtn = document.getElementById('submit-btn');
+
+  const truncate = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const age = Number(document.getElementById('age').value);
+    if (age < 13) {
+      status.textContent = 'You must be at least 13 years old to apply.';
+      status.classList.remove('show');
+      return;
+    }
+
+    const position = form.querySelector('input[name="position"]:checked');
+    const val = (id) => document.getElementById(id).value.trim() || '-';
+
+    const payload = {
+      embeds: [{
+        title: 'New Staff Application',
+        color: 0xF254F4,
+        fields: [
+          { name: 'IGN', value: val('ign'), inline: true },
+          { name: 'Discord', value: val('discord'), inline: true },
+          { name: 'Age', value: val('age'), inline: true },
+          { name: 'Timezone', value: val('timezone'), inline: true },
+          { name: 'Hours/week', value: val('hours'), inline: true },
+          { name: 'Applying for', value: position ? position.value : '-', inline: true },
+          { name: 'Prior staff experience', value: truncate(val('experience'), 1000) },
+          { name: 'Why do you want to join staff?', value: truncate(val('why'), 1000) },
+          { name: 'Scenario – toxic/spamming player', value: truncate(val('scenario1'), 1000) },
+          { name: 'Scenario – suspected cheater', value: truncate(val('scenario2'), 1000) },
+          { name: 'Scenario – grief/claim dispute', value: truncate(val('scenario3'), 1000) },
+          { name: 'Anything else', value: truncate(val('extra'), 1000) },
+        ],
+        footer: { text: 'React ✅ to approve or ❌ to deny' },
+        timestamp: new Date().toISOString(),
+      }],
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+    status.textContent = '';
+    status.classList.remove('show');
+
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error('Webhook responded with ' + res.status);
+
+      form.style.display = 'none';
+      document.getElementById('success-view').style.display = 'block';
+      document.getElementById('footnote').style.display = 'none';
+    } catch (err) {
+      status.textContent = 'Something went wrong submitting your application. Please try again in a moment.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Application';
+    }
+  });
+</script>
