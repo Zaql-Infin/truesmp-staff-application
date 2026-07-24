@@ -368,13 +368,14 @@
 
 <script>
   const WEBHOOK_URL = 'https://discord.com/api/webhooks/1530083816692125788/XEQ_com97y9AUHcoUHQ4EWDfISopZ91xJBoJKsdGYwDm8S41ZpRDK4q-aET6GU0D6X0p';
-  const BOT_TOKEN = 'MTUzMDA4NTk5MDY4Mzc3MTAzMg.GRiVfX.kWFoH5c-K1aUlNQqWg9Eu_iipWHRaBPsktC2d4';
+  const REACTIONS_WORKER_URL = 'https://truesmp-staff-app-reactions.zaqlwrld.workers.dev';
 
-  async function addReaction(channelId, messageId, emoji) {
-    await fetch(
-      `https://discord.com/api/v10/channels/${channelId}/messages/${messageId}/reactions/${encodeURIComponent(emoji)}/@me`,
-      { method: 'PUT', headers: { 'Authorization': `Bot ${BOT_TOKEN}` } }
-    );
+  async function addReactions(channelId, messageId) {
+    await fetch(REACTIONS_WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ channelId, messageId }),
+    });
   }
 
   const form = document.getElementById('app-form');
@@ -438,8 +439,7 @@
 
       const message = await res.json();
       try {
-        await addReaction(message.channel_id, message.id, '✅');
-        await addReaction(message.channel_id, message.id, '❌');
+        await addReactions(message.channel_id, message.id);
       } catch (reactErr) {
         // Reactions are a nice-to-have; don't fail the submission over them.
       }
