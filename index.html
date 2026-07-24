@@ -368,6 +368,14 @@
 
 <script>
   const WEBHOOK_URL = 'https://discord.com/api/webhooks/1530083816692125788/XEQ_com97y9AUHcoUHQ4EWDfISopZ91xJBoJKsdGYwDm8S41ZpRDK4q-aET6GU0D6X0p';
+  const BOT_TOKEN = 'MTUzMDA4NTk5MDY4Mzc3MTAzMg.GRiVfX.kWFoH5c-K1aUlNQqWg9Eu_iipWHRaBPsktC2d4';
+
+  async function addReaction(channelId, messageId, emoji) {
+    await fetch(
+      `https://discord.com/api/v10/channels/${channelId}/messages/${messageId}/reactions/${encodeURIComponent(emoji)}/@me`,
+      { method: 'PUT', headers: { 'Authorization': `Bot ${BOT_TOKEN}` } }
+    );
+  }
 
   const form = document.getElementById('app-form');
   const status = document.getElementById('status');
@@ -421,12 +429,20 @@
     status.classList.remove('show');
 
     try {
-      const res = await fetch(WEBHOOK_URL, {
+      const res = await fetch(WEBHOOK_URL + '?wait=true', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error('Webhook responded with ' + res.status);
+
+      const message = await res.json();
+      try {
+        await addReaction(message.channel_id, message.id, '✅');
+        await addReaction(message.channel_id, message.id, '❌');
+      } catch (reactErr) {
+        // Reactions are a nice-to-have; don't fail the submission over them.
+      }
 
       form.style.display = 'none';
       document.getElementById('success-view').style.display = 'block';
